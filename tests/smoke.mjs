@@ -1497,6 +1497,25 @@ test('suspensión · al levantarla vuelve a entrar todo el mundo', () => {
     assert(M._puedeEntrar(n), `${n} tiene que volver a entrar al levantarla`);
 });
 
+test('suspensión · Restaurante 2 abierto, Txoko sigue cerrado (dic 2026)', () => {
+  // Decisión del propietario: se abre r2 a su equipo; Txoko, igual que estaba.
+  // Manda el restaurante de la FICHA, no la tarjeta elegida en el login.
+  const monta = (emp, venueElegido) => new Function('LANG', '_ficha', 'ACTIVE_VENUE',
+    _susp.bloque + '; return { _puedeEntrar, _registroAbierto };')
+    ('es', n => emp[n] || null, venueElegido ? { id: venueElegido } : null);
+  const emp = { Nuevo: { venue: 'r2' }, Aless: { venue: 'txoko' } };
+  const M = monta(emp, 'r2');
+  assert(M._puedeEntrar('Nuevo'), 'una cuenta de r2 tiene que poder entrar');
+  assert(!M._puedeEntrar('Aless'), 'una cuenta de Txoko sigue fuera aunque elija r2 en el login');
+  assert(!M._puedeEntrar('Desconocido'), 'sin ficha no se entra por r2');
+  assert(M._puedeEntrar('Duvan'), 'la lista de permitidos sigue entrando');
+  assert(M._registroAbierto() === true, 'con r2 elegido se puede crear cuenta');
+  assert(monta(emp, 'txoko')._registroAbierto() === false, 'con Txoko elegido no se crea cuenta');
+  const reg = JSON.parse(read('data/themes.json'));
+  const r2 = reg.venues.find(v => v.id === 'r2');
+  assert(r2 && r2.enabled === true && r2.name === 'Restaurante 2', 'r2 abierto y con su nombre genérico');
+});
+
 test('suspensión · la puerta está en el ÚNICO sitio por el que se entra', () => {
   // `closePinAndEnter` lo llaman el login con contraseña Y el auto-login de los
   // 90 días. Poner la puerta sólo en el primero habría dejado pasar a todo el
@@ -1520,8 +1539,10 @@ test('suspensión · no se puede crear ninguna cuenta', () => {
     'el modo de registro tiene que estar cerrado con la suspensión puesta');
   assert(/mode = 'signin'/.test(f), 'y caer a iniciar sesión, no quedarse a medias');
   const r = html.slice(html.indexOf('function renderLogin(){'), html.indexOf('function renderLogin(){') + 900);
-  assert(/loginTabSignup/.test(r) && /loginNewUserHint/.test(r),
-    'la pestaña y el enlace de crear cuenta tienen que esconderse');
+  assert(/_syncRegistroVisible\(\)/.test(r), 'renderLogin tiene que sincronizar la pestaña de registro');
+  const s = html.slice(html.indexOf('function _syncRegistroVisible(){'), html.indexOf('function renderLogin(){'));
+  assert(/loginTabSignup/.test(s) && /loginNewUserHint/.test(s) && /_registroAbierto\(\)/.test(s),
+    'la pestaña y el enlace de crear cuenta tienen que esconderse salvo en un restaurante abierto');
 });
 
 test('suspensión · ningún restaurante cerrado se anuncia en ninguna lista', () => {

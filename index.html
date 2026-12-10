@@ -54,7 +54,7 @@
 <meta property="og:description" content="Formación de equipos de sala: carta, alérgenos, vinos, exámenes y juegos de repaso.">
 <meta property="og:url" content="https://meseo.es/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meseo","url":"https://meseo.es/"}</script>
-<meta name="app-version" content="7.552">
+<meta name="app-version" content="7.553">
 <meta name="app-build" content="May 2026">
 <meta name="theme-color" content="#1c2a22">
 <!-- ═══ PWA ═══ -->
@@ -1646,6 +1646,7 @@ function selectVenue(id){
   }
   applyTheme(v);
   _venueTriggerSync(v);
+  try{ _syncRegistroVisible(); }catch(e){}
   document.querySelectorAll('.login-venue-card').forEach(c => {
     const on = c.dataset.venue === id;
     c.classList.toggle('on', on);
@@ -2164,6 +2165,26 @@ const _VENUE_POR_DEFECTO = 'txoko';
 // puerta de verdad es RLS, y no se toca sin decisión expresa.
 const SUSPENDIDA = true;
 const _PERMITIDOS = ['jenfry', 'duvan', 'dian', 'administrador', 'madalenaddinis'];
+// LOS RESTAURANTES QUE LA SUSPENSIÓN NO CIERRA. Decisión del propietario (10 dic
+// 2026): se abre Restaurante 2 (r2) a su equipo y Txoko sigue cerrado como
+// estaba. Quien tenga una cuenta de r2 entra y puede crearse una con el código
+// de r2; el resto sigue igual. Manda el restaurante de la FICHA (lo fijó el
+// código al darse de alta), no la tarjeta que se toque en el login: así nadie
+// de Txoko entra eligiendo r2.
+const _ABIERTOS_EN_SUSPENSION = ['r2'];
+function _venueDeCuenta(nombre){
+  try{ const f = (typeof _ficha === 'function') ? _ficha(nombre) : null;
+       if(f && f.venue) return f.venue; }catch(e){}
+  return null;
+}
+// ¿Se puede crear cuenta desde el login? Sólo con el restaurante elegido abierto.
+// El código decide luego el restaurante de verdad en el servidor, y una cuenta
+// de Txoko creada así tampoco entraría: la puerta de _puedeEntrar la para.
+function _registroAbierto(){
+  if(!SUSPENDIDA) return true;
+  try{ const id = (typeof ACTIVE_VENUE !== 'undefined' && ACTIVE_VENUE) ? ACTIVE_VENUE.id : null;
+       return _ABIERTOS_EN_SUSPENSION.indexOf(id) >= 0; }catch(e){ return false; }
+}
 
 // Tolerante con mayúsculas y espacios, igual que `_ficha`: se entra con el
 // nombre que se teclea, y una letra de diferencia no puede dejar fuera a quien
@@ -2171,7 +2192,9 @@ const _PERMITIDOS = ['jenfry', 'duvan', 'dian', 'administrador', 'madalenaddinis
 function _puedeEntrar(nombre){
   if(!SUSPENDIDA) return true;
   const n = String(nombre || '').trim().toLowerCase();
-  return _PERMITIDOS.indexOf(n) >= 0;
+  if(_PERMITIDOS.indexOf(n) >= 0) return true;
+  // Una cuenta de un restaurante abierto entra aunque no esté en la lista.
+  return !!n && _ABIERTOS_EN_SUSPENSION.indexOf(_venueDeCuenta(nombre)) >= 0;
 }
 function _textoSuspendida(){
   return (typeof LANG !== 'undefined' && LANG === 'en')
@@ -3239,7 +3262,7 @@ const CAT_ICONS={'Entrantes':`<svg width="20" height="20" viewBox="0 0 24 24"><p
 const SRC = 'src';
 
 // ═══════ APP VERSION ═══════
-const APP_VERSION='7.552';  // sincronizada con sw.js VERSION (guard de CI)
+const APP_VERSION='7.553';  // sincronizada con sw.js VERSION (guard de CI)
 const APP_BUILD='Jul 2026';
 window.APP_VERSION=APP_VERSION;
 window.APP_BUILD=APP_BUILD;
@@ -12778,7 +12801,7 @@ function setLoginMode(mode){
   // Con la suspensión puesta no se crea ninguna cuenta. La pestaña y el enlace
   // se esconden al pintar el login, y esto es el cerrojo por si alguien llega
   // aquí por otra vía: el modo de registro simplemente no se puede poner.
-  if(SUSPENDIDA && mode === 'signup'){
+  if(SUSPENDIDA && mode === 'signup' && !_registroAbierto()){
     const err = document.getElementById('loginError');
     if(err) err.textContent = _textoSuspendida();
     mode = 'signin';
@@ -13027,20 +13050,27 @@ function _demoPorEnlace(){
   return true;
 }
 
+// Con la suspensión, la pestaña de registro sólo se ve con un restaurante
+// abierto elegido (_registroAbierto). Se llama al pintar el login y al cambiar
+// de restaurante en el selector, que es cuando puede cambiar la respuesta.
+function _syncRegistroVisible(){
+  if(!SUSPENDIDA) return;
+  const abierto = _registroAbierto();
+  const tabUp = document.getElementById('loginTabSignup');
+  const hint  = document.getElementById('loginNewUserHint');
+  const tog   = document.getElementById('loginModeToggle');
+  if(tabUp) tabUp.style.display = abierto ? '' : 'none';
+  if(hint)  hint.style.display  = abierto ? '' : 'none';
+  // Con una sola pestaña, el conmutador no conmuta nada.
+  if(tog) tog.style.display = abierto ? '' : 'none';
+  if(!abierto && _loginMode === 'signup') setLoginMode('signin');
+}
+
 function renderLogin(){
   // SUSPENSIÓN: fuera la pestaña de registro y el enlace de «Crear cuenta
   // nueva». No se esconde sólo por estética — mientras esté visible, alguien
   // rellena el formulario entero y se lleva el chasco al final.
-  if(SUSPENDIDA){
-    const tabUp = document.getElementById('loginTabSignup');
-    const hint  = document.getElementById('loginNewUserHint');
-    const tog   = document.getElementById('loginModeToggle');
-    if(tabUp) tabUp.style.display = 'none';
-    if(hint)  hint.style.display  = 'none';
-    // Con una sola pestaña, el conmutador no conmuta nada.
-    if(tog) tog.style.display = 'none';
-    if(_loginMode === 'signup') setLoginMode('signin');
-  }
+  _syncRegistroVisible();
   // sync lang UI for new login form
   const pillEs = document.getElementById('langPillEs');
   const pillEn = document.getElementById('langPillEn');

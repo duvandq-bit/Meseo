@@ -54,8 +54,7 @@
   },
   {
    "id": "r2",
-   "enabled": false,
-   "revision": true,
+   "enabled": true,
    "name": "Restaurante 2",
    "logoSup": "R2",
    "eyebrow": "",
