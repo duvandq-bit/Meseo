@@ -1497,6 +1497,25 @@ test('suspensión · al levantarla vuelve a entrar todo el mundo', () => {
     assert(M._puedeEntrar(n), `${n} tiene que volver a entrar al levantarla`);
 });
 
+test('suspensión · Restaurante 2 abierto, Txoko sigue cerrado (dic 2026)', () => {
+  // Decisión del propietario: se abre r2 a su equipo; Txoko, igual que estaba.
+  // Manda el restaurante de la FICHA, no la tarjeta elegida en el login.
+  const monta = (emp, venueElegido) => new Function('LANG', '_ficha', 'ACTIVE_VENUE',
+    _susp.bloque + '; return { _puedeEntrar, _registroAbierto };')
+    ('es', n => emp[n] || null, venueElegido ? { id: venueElegido } : null);
+  const emp = { Nuevo: { venue: 'r2' }, Aless: { venue: 'txoko' } };
+  const M = monta(emp, 'r2');
+  assert(M._puedeEntrar('Nuevo'), 'una cuenta de r2 tiene que poder entrar');
+  assert(!M._puedeEntrar('Aless'), 'una cuenta de Txoko sigue fuera aunque elija r2 en el login');
+  assert(!M._puedeEntrar('Desconocido'), 'sin ficha no se entra por r2');
+  assert(M._puedeEntrar('Duvan'), 'la lista de permitidos sigue entrando');
+  assert(M._registroAbierto() === true, 'con r2 elegido se puede crear cuenta');
+  assert(monta(emp, 'txoko')._registroAbierto() === false, 'con Txoko elegido no se crea cuenta');
+  const reg = JSON.parse(read('data/themes.json'));
+  const r2 = reg.venues.find(v => v.id === 'r2');
+  assert(r2 && r2.enabled === true && r2.name === 'Restaurante 2', 'r2 abierto y con su nombre genérico');
+});
+
 test('suspensión · la puerta está en el ÚNICO sitio por el que se entra', () => {
   // `closePinAndEnter` lo llaman el login con contraseña Y el auto-login de los
   // 90 días. Poner la puerta sólo en el primero habría dejado pasar a todo el
@@ -1520,8 +1539,10 @@ test('suspensión · no se puede crear ninguna cuenta', () => {
     'el modo de registro tiene que estar cerrado con la suspensión puesta');
   assert(/mode = 'signin'/.test(f), 'y caer a iniciar sesión, no quedarse a medias');
   const r = html.slice(html.indexOf('function renderLogin(){'), html.indexOf('function renderLogin(){') + 900);
-  assert(/loginTabSignup/.test(r) && /loginNewUserHint/.test(r),
-    'la pestaña y el enlace de crear cuenta tienen que esconderse');
+  assert(/_syncRegistroVisible\(\)/.test(r), 'renderLogin tiene que sincronizar la pestaña de registro');
+  const s = html.slice(html.indexOf('function _syncRegistroVisible(){'), html.indexOf('function renderLogin(){'));
+  assert(/loginTabSignup/.test(s) && /loginNewUserHint/.test(s) && /_registroAbierto\(\)/.test(s),
+    'la pestaña y el enlace de crear cuenta tienen que esconderse salvo en un restaurante abierto');
 });
 
 test('suspensión · ningún restaurante cerrado se anuncia en ninguna lista', () => {
@@ -1539,8 +1560,10 @@ test('suspensión · ningún restaurante cerrado se anuncia en ninguna lista', (
   assert(!visibles.some(v => /M\.?B\.?/i.test(v.name)), 'no puede anunciarse M.B.');
   // Nov 2026: nombre neutro, como «Restaurante 2»; «Suspendido temporalmente»
   // daba a entender a quien llega de fuera que Meseo era un proyecto parado.
-  assert(visibles.length === 1 && visibles[0].name === 'Restaurante 1' && !/Txoko|suspendid/i.test(visibles[0].name),
-    `el único visible lleva un nombre neutro: ${JSON.stringify(visibles.map(v => v.name))}`);
+  // Dic 2026: se abre Restaurante 2 a su equipo, también con nombre neutro.
+  assert(JSON.stringify(visibles.map(v => v.name)) === '["Restaurante 1","Restaurante 2"]'
+    && !visibles.some(v => /Txoko|suspendid/i.test(v.name)),
+    `los visibles llevan nombre neutro: ${JSON.stringify(visibles.map(v => v.name))}`);
 });
 
 test('el contenido del local abierto no nombra marcas ni al chef', () => {
@@ -16633,7 +16656,7 @@ test('Restaurantes: el nombre del restaurante real no aparece en la app ni en su
   // «Restaurante 2». El nombre real no se escribe en ningún archivo público, ni
   // siquiera aquí: esa búsqueda la hace un escáner privado, fuera del repositorio.
   const r2 = JSON.parse(read('data/themes.json')).venues.find(v => v.id === 'r2');
-  assert(r2 && r2.enabled === false && r2.name === 'Restaurante 2', 'Restaurante 2 sigue cerrado y con nombre neutro');
+  assert(r2 && r2.name === 'Restaurante 2', 'Restaurante 2 sigue con nombre neutro');
 });
 
 // ═══ MODO REVISIÓN = LECTURA + ESTUDIO LOCAL ═══
@@ -16737,12 +16760,12 @@ const _selVenues = (suspendida) => {
   const THEMES = JSON.parse(read('data/themes.json'));
   return new Function('THEMES', 'SUSPENDIDA', src + '\nreturn { admin: _venuesAdministracion().map(v => v.id), abiertos: _enabledVenues().map(v => v.id), login: _venuesLogin().map(v => v.id), revSolo: ["txoko","mb","r2","plantilla"].filter(_esRevisionSolo) };')(THEMES, suspendida); // eslint-disable-line no-new-func
 };
-test('Revisión de la administración: sólo r2 lleva revision:true, y r2 sigue cerrado', () => {
+test('Revisión de la administración: r2 abierto a su equipo (dic 2026); ninguno queda de sólo revisión', () => {
   const reg = JSON.parse(read('data/themes.json')).venues;
   const marcados = reg.filter(v => v.revision === true).map(v => v.id);
-  assert(JSON.stringify(marcados) === '["r2"]', 'sólo r2 se puede revisar: ' + marcados.join(', '));
+  assert(JSON.stringify(marcados) === '[]', 'ninguno de sólo revisión: ' + marcados.join(', '));
   const por = id => reg.find(v => v.id === id);
-  assert(por('r2').enabled === false && por('mb').enabled === false, 'r2 y M.B. siguen cerrados');
+  assert(por('r2').enabled === true && por('mb').enabled === false, 'r2 abierto y M.B. cerrado');
   assert(por('txoko').enabled === true && por('r2').name === 'Restaurante 2', 'Txoko abierto; r2 con nombre neutro');
   assert(por('r2').dishIds.from === 3000 && por('r2').dishIds.to === 3999, 'el bloque de r2 no cambia');
 });
@@ -16752,8 +16775,8 @@ test('Revisión de la administración: Ajustes ofrece r2 a la administración; e
   assert(JSON.stringify(sus.admin) === '["txoko","r2"]', 'suspendida: la administración ve Txoko y r2: ' + sus.admin.join(', '));
   // Decisión del propietario (12 oct 2026): r2 sale en el login. M.B. no.
   assert(JSON.stringify(sus.login) === '["txoko","r2"]' && JSON.stringify(libre.login) === '["txoko","r2"]', 'el login enseña lo abierto y r2, nunca M.B.: ' + sus.login.join(', '));
-  assert(JSON.stringify(sus.abiertos) === '["txoko"]', 'abiertos de verdad sigue siendo sólo Txoko');
-  assert(JSON.stringify(sus.revSolo) === '["r2"]', 'sólo r2 es «de sólo revisión»: ' + sus.revSolo.join(', '));
+  assert(JSON.stringify(sus.abiertos) === '["txoko","r2"]', 'abiertos: Txoko y r2');
+  assert(JSON.stringify(sus.revSolo) === '[]', 'ninguno es «de sólo revisión»: ' + sus.revSolo.join(', '));
   assert(JSON.stringify(libre.admin) === '["txoko","mb","r2"]', 'sin suspensión, la administración ve lo de siempre: ' + libre.admin.join(', '));
   const iAdm = html.indexOf("  if(_puedeRevisar()){\n    const cajaV = $('ajVenues');");
   const iUso = html.indexOf('_venuesAdministracion()', iAdm);
@@ -17133,7 +17156,7 @@ test('Pase sólo de montaje (r2): sin componentes no se dice ni se pregunta nada
   assert(/_paseMontajeDe\(dish,_en\)/.test(fn('_paseFichas')), 'las fichas son el montaje');
   assert(/soloMon && _djWordIn\(_djNorm\(it\.t\), texto\)/.test(fn('_paseSenuelos')), 'un señuelo que nombre la ficha del chef no vale');
 });
-test('Login con r2: la tarjeta sale elegible, con candado y «Solo administración»; M.B. sigue fuera', () => {
+test('Login con r2: la tarjeta sale elegible y ya sin candado (dic 2026); M.B. sigue fuera', () => {
   const src = html.slice(html.indexOf('function renderVenuePicker('), html.indexOf('function selectVenue('));
   const escapeHtml = (x) => String(x);
   const doc = { els:{}, getElementById(id){ return this.els[id] || (this.els[id] = { style:{}, innerHTML:'', textContent:'' }); } };
@@ -17143,14 +17166,15 @@ test('Login con r2: la tarjeta sale elegible, con candado y «Solo administraci�
   pinta(login, 'txoko');
   const out = doc.els.loginVenueCards.innerHTML;
   const r2 = out.slice(out.indexOf('data-venue="r2"') - 200, out.indexOf('data-venue="r2"') + 900);
-  assert(/solo-admin/.test(r2) && /Solo administración/.test(r2) && /login-venue-lock/.test(r2), 'r2: clase solo-admin, etiqueta y candado');
+  const tarjeta = out.slice(out.lastIndexOf('<button', out.indexOf('data-venue="r2"')), out.indexOf('</button>', out.indexOf('data-venue="r2"')));
+  assert(out.includes('data-venue="r2"') && !/solo-admin/.test(tarjeta) && !/Solo administración/.test(tarjeta), 'r2 sale abierto, sin «Solo administración»');
   assert(!/aria-disabled/.test(r2.slice(r2.indexOf('<button'))) || r2.indexOf('aria-disabled') < r2.indexOf('<button'), 'r2 se puede tocar (no va desactivado)');
   assert(!/data-venue="mb"/.test(out), 'M.B. no sale en el login');
 });
-test('Revisión de la administración: el registro sigue cerrado y la suspensión intacta', () => {
+test('Revisión de la administración: la suspensión sigue y el registro solo se abre para r2', () => {
   assert(/^const SUSPENDIDA = true;$/m.test(html), 'la suspensión global sigue puesta');
   assert(/^const _PERMITIDOS = \['jenfry', 'duvan', 'dian', 'administrador', 'madalenaddinis'\];$/m.test(html), 'la lista de entrada no cambia');
-  assert(/if\(SUSPENDIDA && mode === 'signup'\)\{/.test(html), 'con la suspensión no se puede poner el modo registro');
+  assert(/if\(SUSPENDIDA && mode === 'signup' && !_registroAbierto\(\)\)\{/.test(html), 'con la suspensión solo se registra en un restaurante abierto');
 });
 test('Cartas: la revisión de una carta ajena va por auth.uid(), no por el rol admin', () => {
   const sinCom = (sql) => sql.split('\n').filter(l => !/^\s*--/.test(l)).join('\n');
@@ -19077,7 +19101,7 @@ test('portada: «Probar la demo» primero y el acceso del personal plegado debaj
 test('portada: themes.json no cambia para el personal de Txoko ni de Akira', () => {
   const T = JSON.parse(read('data/themes.json'));
   const tx = T.venues.find(v => v.id === 'txoko'), r2 = T.venues.find(v => v.id === 'r2');
-  assert(tx && tx.enabled === true && r2 && r2.revision === true, 'txoko abierto y r2 de revisión, como estaban');
+  assert(tx && tx.enabled === true && r2 && r2.enabled === true, 'txoko y r2 abiertos (r2 desde dic 2026)');
   assert(/function _venuesLogin\(\)/.test(html) && /renderVenuePicker\(all, current\.id\)/.test(html), 'el selector sigue igual dentro del bloque del personal');
 });
 test('enlace ?demo=1: entra en la demo, quita el parámetro y no pisa una sesión', () => {
