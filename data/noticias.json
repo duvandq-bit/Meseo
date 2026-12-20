@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:18:00.943Z",
+ "updated": "2026-12-20T01:58:19.938Z",
  "items": [
   {
    "t": "Jordi Roca, chef, sobre el día con mayor facturación: \"Seguramente fue un día en el que un señor se pide una botella de vino que valía 36.000 euros\"",
@@ -7,10 +7,21 @@
    "s": "El Confidencial",
    "d": "2026-12-19T19:00:00.000Z",
    "tags": [
-    "CHEF",
+    "ALTA COCINA",
     "VINO"
    ],
    "img": "https://images.ecestaticos.com/LVP_wpPIKEO8kt3ItB1wVa_8Yyc=/0x0:2191x1150/600x315/filters:fill(white):format(jpg):quality(99):watermark(f.elconfidencial.com/file/65c/43d/0ca/65c43d0ca5dbd5ff8f19b44167343db9.png,0,275,1)/f.elconfidencial.com/original/0a4/770/f37/0a4770f373ac6f6120378884ffe81324.jpg"
+  },
+  {
+   "t": "Así es Arguineguín, el pueblo costero de Canarias donde Anabel Pantoja ha encontrado calma y anonimato",
+   "u": "https://www.noticiasdelvino.com/escapadas/2026/12/19/asi-es-arguineguin-el-pueblo-costero-de-canarias-donde-anabel-pantoja-ha-encontrado-calma-y-anonimato-69169/",
+   "s": "Noticias del Vino",
+   "d": "2026-12-19T17:41:03.000Z",
+   "tags": [
+    "VINO",
+    "CANARIAS"
+   ],
+   "img": "https://www.noticiasdelvino.com/wp-content/uploads/Anabel-Pantoja.jpg.webp"
   },
   {
    "t": "Dávila crea un mando único para la crisis del tranvía de Tenerife y critica que se utilice a los usuarios como ''rehenes''",
@@ -79,8 +90,7 @@
    "d": "2026-12-19T11:46:34.000Z",
    "tags": [
     "ALTA COCINA"
-   ],
-   "img": "https://img.asmedia.epimg.net/resizer/v2/WNEZ6JMI5VG73ISAFNS3RELC64.png?auth=ee16a0cf9325793b4f04200e31c42794e9e61ef449489ea6093f444f5d4a3d24&width=1472&height=828&smart=true"
+   ]
   },
   {
    "t": "Luigi Puello, el chef que conquistó Asturias y ahora quiere llevar la esencia dominicana a la alta cocina del Caribe",
@@ -91,6 +101,16 @@
     "ALTA COCINA"
    ],
    "img": "https://www.asturiasmundial.com/noticias/fotos/145552_1_thumb.jpg"
+  },
+  {
+   "t": "Pájara llena sus pueblos de mercadillos navideños con artesanía, gastronomía y música local",
+   "u": "https://estenerife.com/mercadillos-navidenos-pajara-llena-pueblos/",
+   "s": "estenerife.com",
+   "d": "2026-12-19T09:25:08.000Z",
+   "tags": [
+    "CANARIAS"
+   ],
+   "img": "https://estenerife.com/wp-content/uploads/2026/12/01-4oQtkqdf.jpg"
   },
   {
    "t": "Óscar Velasco, chef: \"El aceite de oliva en España es como quien tiene un Picasso en casa y se piensa que es lo normal\"",
@@ -143,6 +163,16 @@
    "img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11424350.jpg?p=f:jpeg/g:fp:0.48:0.36/w:1706/h:960&h=r_MPCFUe"
   },
   {
+   "t": "El restaurante más antiguo de la provincia de Pontevedra: \"La clave es que cada generación fue pionera\"",
+   "u": "https://www.elespanol.com/treintayseis/vivir/gastropontevedra/20261219/restaurante-antiguo-provincia-pontevedra-clave-generacion-pionera/1003744496496_0.html",
+   "s": "El Español",
+   "d": "2026-12-19T04:00:00.000Z",
+   "tags": [
+    "CANARIAS"
+   ],
+   "img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11425891.jpg?p=f:jpeg/c:1600:900:nowe:0:161/w:1706/h:960&h=IgnF-ZzC"
+  },
+  {
    "t": "Hijos Ilustres de Tenerife: Las K-Narias y los hermanos Padrón, la lista que nadie esperaba",
    "u": "https://www.canariasenpleno.com/hijos-ilustres-tenerife-premiados/",
    "s": "Canarias en Pleno",
@@ -168,8 +198,7 @@
    "d": "2026-12-18T19:02:13.000Z",
    "tags": [
     "CANARIAS"
-   ],
-   "img": "https://elhierrohoy.es/wp-content/uploads/2026/12/EADMT_ECOLOGICO-12.webp"
+   ]
   },
   {
    "t": "Corea, Japón, Tenerife",
@@ -189,7 +218,7 @@
    "tags": [
     "ALTA COCINA"
    ],
-   "img": "https://www.quepasajujuy.com.ar/files/image/180/180536/6b255eb28a63d_600_315!.png?s=34f35821c00155d8e182b4858735e400&d=1797611698"
+   "img": "https://img.quepasajujuy.com.ar/fPCTccMq1OeS0ESGRFBkFjD9N5PPQO0ysw_GW5erY18/rs:fill:1200:630:1/g:fp:0.5:0.5/f:jpg/aHR0cHM6Ly9hc3NldHMucXVlcGFzYWp1anV5LmNvbS5hci92aW5jb2xvL2ltYWdlLzE4MC8xODA1MzYvNmIyNTVlYjI4YTYzZC5wbmc"
   },
   {
    "t": "Tradición, gastronomía y artesanía: Santa Cruz muestra su Navidad en Radio MARCA Tenerife",
@@ -208,8 +237,7 @@
    "d": "2026-12-18T14:29:12.000Z",
    "tags": [
     "ALTA COCINA"
-   ],
-   "img": "https://s3.eu-west-1.amazonaws.com/web-actualidadempresasaragonesas.gp/wp-content/uploads/2026/12/18152853/Unknown-1.jpeg"
+   ]
   },
   {
    "t": "El restaurante René de Málaga consigue su primera Estrella Michelin y el premio a la mejor apertura del año",
@@ -268,34 +296,6 @@
     "CANARIAS"
    ],
    "img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11426854.webp?p=f:jpeg/w:1706/h:960&h=-mQh26ET"
-  },
-  {
-   "t": "Mohamed Quach, nuevo embajador de la gastronomía marroquí en la Guía Michelin",
-   "u": "https://mapnews.ma/es/actualites/mundo/mohamed-quach-nuevo-embajador-de-la-gastronom%C3%ADa-marroqu%C3%AD-en-la-gu%C3%ADa-michelin",
-   "s": "| MapNews",
-   "d": "2026-12-18T11:56:25.000Z",
-   "tags": [
-    "MICHELIN"
-   ]
-  },
-  {
-   "t": "Tenerife distinguirá a Pepe Benavente y Las K-Narias como Hijos Ilustres de la isla",
-   "u": "https://www.eldia.es/tenerife/2026/12/18/tenerife-distinguira-pepe-benavente-k-137634732.html",
-   "s": "El Día",
-   "d": "2026-12-18T11:45:27.000Z",
-   "tags": [
-    "CANARIAS"
-   ]
-  },
-  {
-   "t": "La ciudad donde tocaron 468 millones de euros: 11.000 habitantes y famosa por su carnaval y su gastronomía",
-   "u": "https://www.elespanol.com/sociedad/20261218/ciudad-tocaron-millones-euros-habitantes-famosa-carnaval-gastronomia/1003744499716_0.amp.html",
-   "s": "El Español",
-   "d": "2026-12-18T11:24:38.000Z",
-   "tags": [
-    "CANARIAS"
-   ],
-   "img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11377500.jpg?p=f:jpeg/w:1706/h:960&h=ujDgjyp3"
   }
  ]
 }
