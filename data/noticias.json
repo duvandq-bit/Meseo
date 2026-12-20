@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:11:32.851Z",
+ "updated": "2026-12-20T20:35:17.960Z",
  "items": [
   {
    "t": "La falta de personal convierte al tranvía de Tenerife en un servicio intermitente mientras el Cabildo insiste en que cumple con la plantilla",
@@ -12,6 +12,16 @@
    "img": "https://static.eldiario.es/clip/d70f6270-6a69-4e71-ad8d-d1ec38560aa3_facebook-aspect-ratio-1200-675_default_0_x410y358.jpg"
   },
   {
+   "t": "El restaurante de Marín que conquistó la Guía Michelin por calidad-precio con su propuesta efímera",
+   "u": "https://metropolitano.gal/enfoque/el-restaurante-de-marin-que-conquisto-la-guia-michelin-por-calidad-precio-con-su-propuesta-efimera/",
+   "s": "Metropolitano.gal",
+   "d": "2026-12-20T14:32:57.000Z",
+   "tags": [
+    "MICHELIN"
+   ],
+   "img": "https://metropolitano.gal/wp-content/uploads/2026/12/erestaurante-g2.jpg"
+  },
+  {
    "t": "Ni Cantabria de Asturias: el sendero más bonito entre acantilados está en Tenerife y no lo conoce nadie",
    "u": "https://www.elle.com/es/living/viajes/a74653964/tenerife-que-ver-anaga-la-laguna-restaurantes-michelin/",
    "s": "ELLE",
@@ -20,16 +30,6 @@
     "CANARIAS"
    ],
    "img": "https://hips.hearstapps.com/hmg-prod/images/500469ce-de2e-4eaa-be42-e4d3d8daeac6.jpg?crop=1.00xw:0.753xh;0,0.247xh&resize=1200:*"
-  },
-  {
-   "t": "El restaurante de Marín que conquistó la Guía Michelin por calidad-precio con su propuesta efímera",
-   "u": "https://metropolitano.gal/enfoque/el-restaurante-de-marin-que-conquisto-la-guia-michelin-por-calidad-precio-con-su-propuesta-efimera/",
-   "s": "Metropolitano.gal",
-   "d": "2026-12-20T13:57:41.000Z",
-   "tags": [
-    "MICHELIN"
-   ],
-   "img": "https://metropolitano.gal/wp-content/uploads/2026/12/erestaurante-g2.jpg"
   },
   {
    "t": "Los chefs coinciden: los langostinos quedan mejor con un baño de agua fría, hielo y sal",
@@ -47,8 +47,8 @@
    "s": "Qué.es",
    "d": "2026-12-20T12:17:08.000Z",
    "tags": [
-    "CANARIAS",
-    "MICHELIN"
+    "MICHELIN",
+    "CANARIAS"
    ],
    "img": "https://static.que.es/wp-content/uploads/2023/02/El-Chiringuito-podria-contar-con-dos-nuevas-estrellas.webp"
   },
@@ -102,13 +102,24 @@
    ]
   },
   {
+   "t": "Ferran Adrià, cocinero catalán: “Yo me retiré. Gané mucho dinero cuando era asesor de multinacionales. A nivel económico, vivo de las rentas. Mi único capricho es ir a restaurantes”",
+   "u": "https://www.elblogsalmon.com/protagonistas/ferran-adria-cocinero-catalan-yo-me-retire-gane-mucho-dinero-cuando-era-asesor-multinacionales-a-nivel-economico-vivo-rentas-mi-unico-capricho-ir-a-restaurantes",
+   "s": "El Blog Salmón",
+   "d": "2026-12-20T08:01:10.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://i.blogs.es/70df78/ferran-adria/1366_2000.jpeg"
+  },
+  {
    "t": "Bell'Amore, el sabor de Italia en Playa del Inglés",
-   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN0sydlpNcThDYjRPRWJuWVI5MmNiSjdBcUZVY29aVmZZbzNwSnNud1ExVzAybHViYWVLaUt4Nm5sTXo3WDJBM2RZTmtXRHNNNm85SFhUNi0wSVBtbFhpZl8yY0hQUGp2cEJVcFdLblZYT2ZlYWZHdnJrNUYxakMyMkljQy1DTjZSUU4yMUdSTmJiYmJIV0o0NDJKc1VwSks0TVl6bU41WjRFa3JoZzNWRNIBtgFBVV95cUxPX2hjMHpPbnZoZHJvbDg5cDFtRTQ4T3picjNweXBrdlZnemJRcnpmZ21zMVBoX2VKWnMyNzlBSzlRS01aeHJJOTh1WGFsS3psWUNDOWlDR21XSFgtdzJrQkYyQ0Y4QjYzV3NIaEIzbXVucnhIM01aZHo3bGpDcFZ3d19fUnFsUEtueG9ZNjRuenNHclI1TXBMY3gzdE9GYUF4WkpVQ1dZanQzMzRULTZ5YXhJTDNqQQ?oc=5",
+   "u": "https://www.canarias7.es/gastronomia-c7/restaurantes/bellamore-sabor-italia-playa-ingles-20261220073000-nt.html",
    "s": "Canarias7",
    "d": "2026-12-20T06:30:07.000Z",
    "tags": [
     "CANARIAS"
-   ]
+   ],
+   "img": "https://s3.ppllstatics.com/canarias7/www/multimedia/gastronomia-c7/2026/12/19/bell-1-khhC-U40955039621yTD-1200x840@Canarias7.jpg"
   },
   {
    "t": "El dulce que no falta en las mesas de Canarias cada Navidad y que esconde una receta centenaria",
@@ -130,6 +141,27 @@
    ]
   },
   {
+   "t": "Sabores insólitos y chefs de renombre llevan el turrón navideño a 50 millones de barras",
+   "u": "https://columnadigital.com/sabores-insolitos-chefs-renombre-llevan-turron-navideno-50-millones/",
+   "s": "Columna Digital",
+   "d": "2026-12-20T02:34:52.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://columnadigital.com/media/sabores-insolitos-chefs-renombre-llevan-turron-navideno-50-millo-foto.webp"
+  },
+  {
+   "t": "Jordi Roca, chef, sobre el día con mayor facturación: \"Seguramente fue un día en el que un señor se pide una botella de vino que valía 36.000 euros\"",
+   "u": "https://www.elconfidencial.com/gastronomia/2026-12-19/jordi-roca-botella-vino-36000-euros-celler-can-roca_4486586/",
+   "s": "El Confidencial",
+   "d": "2026-12-19T19:00:00.000Z",
+   "tags": [
+    "ALTA COCINA",
+    "VINO"
+   ],
+   "img": "https://images.ecestaticos.com/LVP_wpPIKEO8kt3ItB1wVa_8Yyc=/0x0:2191x1150/600x315/filters:fill(white):format(jpg):quality(99):watermark(f.elconfidencial.com/file/65c/43d/0ca/65c43d0ca5dbd5ff8f19b44167343db9.png,0,275,1)/f.elconfidencial.com/original/0a4/770/f37/0a4770f373ac6f6120378884ffe81324.jpg"
+  },
+  {
    "t": "Así es Arguineguín, el pueblo costero de Canarias donde Anabel Pantoja ha encontrado calma y anonimato",
    "u": "https://www.noticiasdelvino.com/escapadas/2026/12/19/asi-es-arguineguin-el-pueblo-costero-de-canarias-donde-anabel-pantoja-ha-encontrado-calma-y-anonimato-69169/",
    "s": "Noticias del Vino",
@@ -142,12 +174,13 @@
   },
   {
    "t": "Dávila crea un mando único para la crisis del tranvía de Tenerife y critica que se utilice a los usuarios como ''rehenes''",
-   "u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNSjhGbGx0cTEyN3NSbmhMQWxoT0ZQMER1bGJzQVNoc2VyS1ZhWkVLQklDbFF6ZnBGM09meGlxNzZBc3QxVkVRcjBlWGFqaGI3T0dLUEhWQ3VxX01BNWtBajVKRjFvWVlvM3NoZlZGZVpoSWRjNnRnMW1STXIxenJCM2JzdjdqenhBOW1zMUNPdXdNblI1Y1Vrc3lHUlhiLThuLW1XczE1R09LZEpvNkVYMnlZUkhlQjE3UjdrSnJpZmlkMXNweEhKQkg1N0dnaWpfam83U0tSUnpaZVB1d3NocUV30gHnAUFVX3lxTE5SZmVDTUNQQUtBTllZV0k0T1NzWHh4Vy1fWmZDNWt1aWtQbl9taW5qR28zWVA2SWhOMlUyaVdTRk5VSWxQdTdoMVVEODY0cWdpNnlPa2phS1d5T3FPOWZUSGF3bFpiQ3ZVQUZodFNNWkJ0NEpDV1g1WmZQNlBUVThFaGs2bmhWRF9haGNhWHlYOXJNSHZCRXVGdkplUUR1WlNwWlIwX0w0bnp0TG16TDZKMEFoR3FXNzN1aGdTQWNFaUx3b3NKZy1WZGI2XzYyVENJenZITGlKUUM1U1lYWG9SdFJSSEpqdw?oc=5",
+   "u": "https://www.eldiario.es/canariasahora/tenerifeahora/davila-crea-mando-unico-crisis-tranvia-tenerife-critica-utilice-usuarios-rehenes_1_13748764.html",
    "s": "elDiario.es",
    "d": "2026-12-19T17:19:45.000Z",
    "tags": [
     "CANARIAS"
-   ]
+   ],
+   "img": "https://static.eldiario.es/clip/3e2708de-86ef-4fba-bf28-dc2dc64a1e7c_facebook-aspect-ratio-1200-675_default_0_x730y168.jpg"
   },
   {
    "t": "Martín Berasategui, chef con 12 estrellas Michelin: \"Si me dan una pastilla que me hacen vivir 300 vidas, 300 veces cocinero\"",
@@ -181,12 +214,63 @@
   },
   {
    "t": "El restaurante de carretera definitivo está en este pueblo medieval de Madrid: Martín Berasategui confiesa su secreto mejor guardado",
-   "u": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQOXFiYVNFcEtPQkdXMW05R1YwNi1NWWE5ODBxakg4RjJEUjJ4MHBGVWlKQjBTcFN2OEY2c2Ixc0VWR2NoZGgzYnNnc1VQczNXM21rRUwtb2x2Z2dtT1FTcmdMclV3a3FiSTZvZV9yYUlVNkZZUlBSUFJtUlNHaWNGT1lIcjVGZGtMY3NMUTVqbHJvV1c0NlNoTFpBRnNmX2dHWHFFS05BNnQtTFBqSENGREN2aEhJbkI3dGxIUWZLLUtDY2x5Y04yS3JoNXc1emVXc2pxNzgwMkF4Tk1xWGF6Z1NXZl8tb1hjT25QSjFlbWRZYVBkYU9MYV9BbXgtUTI2a0lFLTZmZ1RpTmxYOGpFUTFFaXdnY2tUS0pz?oc=5",
+   "u": "https://www.noticiasdelvino.com/escapadas/2026/12/19/el-restaurante-de-carretera-definitivo-esta-en-este-pueblo-medieval-de-madrid-martin-berasategui-confiesa-su-secreto-mejor-guardado-74843/",
    "s": "Noticias del Vino",
    "d": "2026-12-19T14:06:04.000Z",
    "tags": [
     "CHEF"
+   ],
+   "img": "https://www.noticiasdelvino.com/wp-content/uploads/image-583.png.webp"
+  },
+  {
+   "t": "¿Y si España e Hispanoamérica se unieran? 482 millones de habitantes y una oportunidad para Asturias",
+   "u": "https://www.asturiasmundial.com/noticia/145553/si-espana-e-hispanoamerica-unieran-482-millones-habitantes-una-oportunidad-asturias/",
+   "s": "Asturias Mundial",
+   "d": "2026-12-19T11:56:04.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://www.asturiasmundial.com/noticias/fotos/145553_1_thumb.jpg"
+  },
+  {
+   "t": "Jordi Cruz, chef: “Así preparo un huevo poché en el microondas en menos de cincuenta segundos”",
+   "u": "https://as.com/tikitakas/gastronomia/jordi-cruz-chef-asi-preparo-un-huevo-poche-en-el-microondas-en-menos-de-cincuenta-segundos-f202612-n/",
+   "s": "Diario AS",
+   "d": "2026-12-19T11:46:34.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://img.asmedia.epimg.net/resizer/v2/WNEZ6JMI5VG73ISAFNS3RELC64.png?auth=ee16a0cf9325793b4f04200e31c42794e9e61ef449489ea6093f444f5d4a3d24&width=1472&height=828&smart=true"
+  },
+  {
+   "t": "La Taberna de Halma: de la estrella Michelin a los platos de barra por menos de 20 euros",
+   "u": "https://www.laprovincia.es/las-palmas/2026/12/19/taberna-halma-estrella-michelin-platos-137634177.html",
+   "s": "La Provincia",
+   "d": "2026-12-19T11:35:12.000Z",
+   "tags": [
+    "ALTA COCINA",
+    "MICHELIN"
    ]
+  },
+  {
+   "t": "Luigi Puello, el chef que conquistó Asturias y ahora quiere llevar la esencia dominicana a la alta cocina del Caribe",
+   "u": "https://www.asturiasmundial.com/noticia/145552/luigi-puello-chef-conquisto-asturias-ahora-quiere-llevar-esencia-dominicana-alta-cocina-caribe/",
+   "s": "Asturias Mundial",
+   "d": "2026-12-19T11:34:28.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://www.asturiasmundial.com/noticias/fotos/145552_1_thumb.jpg"
+  },
+  {
+   "t": "Jordi Cruz, chef y juez de 'MasterChef': «Si te pica un bicho, usa la piel de plátano, es hidratante y va muy bien para la piel»",
+   "u": "https://www.abc.es/bienestar/alimentacion/jordi-cruz-chef-bicho-piel-platano-hidratante-20251219163358-nt.html",
+   "s": "ABC",
+   "d": "2026-12-19T10:30:00.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://s1.abcstatics.com/abc/www/multimedia/bienestar/2025/12/11/newspaint-1797524039847-1200x840-kykH-U409306295861xH-1024x512@diario_abc.jpg"
   },
   {
    "t": "Pájara llena sus pueblos de mercadillos navideños con artesanía, gastronomía y música local",
@@ -199,6 +283,16 @@
    "img": "https://estenerife.com/wp-content/uploads/2026/12/01-4oQtkqdf.jpg"
   },
   {
+   "t": "Óscar Velasco, chef: \"El aceite de oliva en España es como quien tiene un Picasso en casa y se piensa que es lo normal\"",
+   "u": "https://www.esquire.com/es/donde-comer-beber/a74649545/chef-oscar-velasco-finca-la-bobadilla-entrevista-aceite-oliva/",
+   "s": "Esquire",
+   "d": "2026-12-19T08:27:31.000Z",
+   "tags": [
+    "ALTA COCINA"
+   ],
+   "img": "https://hips.hearstapps.com/hmg-prod/images/01eb51a9-63c9-4d81-ae5a-91297faf5b08.png?crop=0.899xw:0.600xh;0.101xw,0.275xh&resize=1200:*"
+  },
+  {
    "t": "La mejor sumiller de España elige dos vinos de El Puerto entre sus favoritos para esta Navidad",
    "u": "https://elpuertoalminuto.es/art/16925/la-mejor-sumiller-de-espana-elige-dos-vinos-de-el-puerto-entre-sus-favoritos-para-esta-navidad",
    "s": "El Puerto al minuto",
@@ -208,93 +302,6 @@
     "VINO"
    ],
    "img": "https://elpuertoalminuto.es/upload/images/12_2026/5609_cf0eaf7e-efce-4c1e-86fc-082ec429afe1.jpeg"
-  },
-  {
-   "t": "Sagrario, el oficio de cocinar bien",
-   "u": "https://www.canarias7.es/gastronomia-c7/restaurantes/sagrario-oficio-cocinar-bien-20261219140000-nt.html",
-   "s": "Canarias7",
-   "d": "2026-12-19T07:27:10.000Z",
-   "tags": [
-    "CANARIAS"
-   ],
-   "img": "https://s2.ppllstatics.com/canarias7/www/multimedia/gastronomia-c7/2026/12/17/image00005-kxCF-U40931835646cJG-1200x840@Canarias7.jpg"
-  },
-  {
-   "t": "Siempre el Bentayga, el restaurante de Gran Canaria que ha visto crecer a varias generaciones",
-   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMnJrTEtKazNmUC02NHpIUFl2RWtqMFdfd090VndiYkpYMXNEcXlTRm9WZm1xN1E2bmM2QmRqa1BVcWNOOVFXejJ1MGl3bDhlQzlaOFpsMWNSWXZWLVlBZWtWd0ZNTzFlaHF2UTBjQ1VDVjdnQkdnT1U0NHdKZi00cWNaZlNVRllWM2NBZ0E4N01sQzR1NGlsRHZlOHZsbHVWUjNjWGxkZGkzd3hCMzJqaGxqUk1yM2hTbzNtcEtLYW05SVhTTUVtYjVn0gHPAUFVX3lxTE5Ma21Fal9QUkFCb3FsNnpkdXNMOGE4YVdrbk5ZQklGYllzT2RsaXpIcDFGbmNTenRXNFU5cDZyVGR2d0dBa3loV0hmd3FoQ3pORW5Pc3lQSWNtdkFGX3BhSXR4QzR6REhzS080T0ZuRFE0NHBpLXZYMzNneGk3WG93Q2haUlVaWVp4b0tlNkw4WkhwZncyQTlvbWFIbERMY2xOYnlOaldYOEhNeTlRbHltM0l6RjRma01NQWNtOXc0eDJ6WWlOa2Y4SkppUUpibw?oc=5",
-   "s": "Canarias7",
-   "d": "2026-12-19T07:26:48.000Z",
-   "tags": [
-    "CANARIAS"
-   ]
-  },
-  {
-   "t": "Hermanos de cocina",
-   "u": "https://www.larazon.es/lifestyle/hermanos-cocina_202612196b1a6abb9b69b52b4e3d3bec.html",
-   "s": "La Razón",
-   "d": "2026-12-19T07:00:14.000Z",
-   "tags": [
-    "CHEF"
-   ],
-   "img": "https://fotografias-2.larazon.es/clipping/cmsimages01/2026/12/10/3844F7E6-693D-4FF7-AA54-6F0D02886F7A/martin-berasategui-philippe-labbe_98.jpg?crop=5316,2991,x0,y135&width=1900&height=1069&optimize=low&format=webply"
-  },
-  {
-   "t": "Alfredo, Javier y Juan Miguel, dueños de cuatro restaurantes: \"Empezamos con 320.000 € y facturamos ya 3 millones\"",
-   "u": "https://www.elespanol.com/alicante/vivir/gastronomia/20261219/alfredo-javier-juan-miguel-duenos-restaurantes-empezamos-eur-facturamos-millones/1003744494127_0.html",
-   "s": "El Español",
-   "d": "2026-12-19T05:27:00.000Z",
-   "tags": [
-    "CANARIAS"
-   ],
-   "img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11424350.jpg?p=f:jpeg/g:fp:0.48:0.36/w:1706/h:960&h=r_MPCFUe"
-  },
-  {
-   "t": "El restaurante más antiguo de la provincia de Pontevedra: \"La clave es que cada generación fue pionera\"",
-   "u": "https://www.elespanol.com/treintayseis/vivir/gastropontevedra/20261219/restaurante-antiguo-provincia-pontevedra-clave-generacion-pionera/1003744496496_0.html",
-   "s": "El Español",
-   "d": "2026-12-19T04:00:00.000Z",
-   "tags": [
-    "CANARIAS"
-   ],
-   "img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11425891.jpg?p=f:jpeg/c:1600:900:nowe:0:161/w:1706/h:960&h=IgnF-ZzC"
-  },
-  {
-   "t": "Santy (19/12/26)",
-   "u": "https://www.eldia.es/humor/2026/12/19/santy-19-12-26-137658289.html",
-   "s": "Eldía",
-   "d": "2026-12-18T23:01:10.000Z",
-   "tags": [
-    "CANARIAS"
-   ]
-  },
-  {
-   "t": "Hijos Ilustres de Tenerife: Las K-Narias y los hermanos Padrón, la lista que nadie esperaba",
-   "u": "https://www.canariasenpleno.com/hijos-ilustres-tenerife-premiados/",
-   "s": "Canarias en Pleno",
-   "d": "2026-12-18T22:01:35.000Z",
-   "tags": [
-    "CANARIAS"
-   ]
-  },
-  {
-   "t": "Motorista herido en Icod de los Vinos por choque con turismo",
-   "u": "https://www.canariasenpleno.com/motorista-herido-icod-vinos/",
-   "s": "Canarias en Pleno",
-   "d": "2026-12-18T22:01:35.000Z",
-   "tags": [
-    "VINO",
-    "CANARIAS"
-   ]
-  },
-  {
-   "t": "El Hierro acoge el primer encuentro presencial de Slow Food Canarias Biodiversa",
-   "u": "https://elhierrohoy.es/el-hierro-primer-encuentro-slow-food-canarias-biodiversa-2-dic/",
-   "s": "El Hierro Hoy",
-   "d": "2026-12-18T19:02:13.000Z",
-   "tags": [
-    "CANARIAS"
-   ],
-   "img": "https://elhierrohoy.es/wp-content/uploads/2026/12/EADMT_ECOLOGICO-12.webp"
   }
  ]
 }
