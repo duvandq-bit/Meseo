@@ -19854,6 +19854,33 @@ test('cócteles: viajan en la carta privada, se validan y sólo salen si la cart
   assert(/\.co-cab\{[^}]*min-height:56px/.test(css) && /\.co-op\{[^}]*min-height:52px/.test(css), 'toques grandes');
 });
 
+test('deslizar entre secciones: solo gestos claros, en pantallas seguras y sin bordes (dic 2026)', () => {
+  const src = ['UX2_ORDEN', '_SWIPE_TABS'].map(n => html.slice(html.indexOf('const ' + n), html.indexOf(';', html.indexOf('const ' + n)) + 1)).join('\n');
+  const f = new Function(src + '\n' + _fnSrc('_swipeDestino') + '; return _swipeDestino;')();
+  const g = o => f(Object.assign({ tab: 'dashboard', seccion: 'hoy', dx: -200, dy: 10, dt: 250, x0: 300, ancho: 390 }, o));
+  assert(g({}) === 'saber', 'a la izquierda desde Hoy: Saber');
+  assert(g({ tab: 'practicar', seccion: 'practicar', dx: 200, x0: 90 }) === 'saber', 'a la derecha: la anterior');
+  assert(g({ tab: 'stats', seccion: 'yo' }) === null && g({ dx: 200, x0: 90 }) === null, 'en los extremos no da la vuelta');
+  assert(g({ dy: 150 }) === null, 'torcido es scroll, no cambio de sección');
+  assert(g({ dx: -50 }) === null, 'corto no cuenta');
+  assert(g({ dt: 1500 }) === null, 'lento es arrastrar o leer');
+  assert(g({ x0: 10 }) === null && g({ x0: 380, dx: 200 }) === null, 'los bordes son del «atrás» del sistema');
+  for (const t of ['exam', 'platodia', 'cartaaudio', 'repasar', 'supervisor', 'flashcards', 'smart'])
+    assert(g({ tab: t, seccion: 'practicar' }) === null, `${t}: no se sale deslizando de algo en curso`);
+  const inst = _fnSrc('_swipeBloqueado');
+  assert(/input, textarea, select/.test(inst) && /subtab-chips/.test(inst) && /overflowX/.test(inst), 'no arranca en campos, chips ni en lo que ya se desliza de lado');
+  assert(/passive: true/.test(html.slice(html.indexOf('function _swipeInstalar'), html.indexOf('function _swipeInstalar') + 2500)), 'escuchas pasivas: no frenan el scroll');
+});
+
+test('contraste (auditoría dic 2026): barra oscura, oro pequeño y texto sobre oro', () => {
+  const css = read('styles.css');
+  assert(/\.ux2-tab\.on\{color:var\(--gold3\)\}/.test(css), 'pestaña activa de la barra oscura en oro claro');
+  assert(!/background:var\(--gold\)[^}\n]*color:#fff/.test(css), 'ningún texto blanco sobre el oro de marca (~2,4:1)');
+  assert(!/background:var\(--gold\);border:none;border-radius:var\(--r\);color:#fff/.test(html), 'ni en los botones del examen LQA');
+  assert(/\.plan-hoy-eyebrow\{[^}]*color:var\(--gold-ink\)/.test(css) && /\.exam-setup-crown-orn\{[^}]*color:var\(--gold-ink\)/.test(css), 'etiquetas pequeñas en --gold-ink');
+  assert(/role="button" tabindex="0" onclick="startGhostInspection\(\)"/.test(html), 'la auditoría completa se abre también con el teclado');
+});
+
 console.log('\nHygiene');
 test('no git conflict markers in tracked source', () => {
   for (const f of ['index.html', 'sw.js', 'data/wines.json', 'data/lqa-situations.json', 'data/ghost-scenarios.json']) {
