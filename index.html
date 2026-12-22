@@ -29685,7 +29685,7 @@ function _cartaFilaHTML(d, emp, extra, abrir){
   const alTxt=n===0?(val?sinTxt:_sinAlergenosTxt(sinTxt,_en)):`${n} ${_en?(n===1?'allergen':'allergens'):(n===1?'alérgeno':'alérgenos')}`;
   const ph=(typeof dishPhotoSrc==='function')?dishPhotoSrc(d.id):null;
   return `<div class="cp-fila${isMastered?' mastered':''}" id="ritem${d.id}">
-    ${ph?`<button type="button" class="cp-foto-btn" onclick="${abrir}" aria-label="${escapeHTML((_en?'Open ':'Abrir ')+dd.name)}"><span class="cp-foto"><img loading="lazy" ${SRC}="${ph}" alt=""></span></button>`:''}
+    ${ph?`<span class="cp-foto"><img loading="lazy" ${SRC}="${ph}" alt=""></span>`:''}
     <div class="cp-cuerpo">
       <button type="button" class="cp-nom" onclick="${abrir}">${escapeHTML(dd.name)}</button>
       <div class="cp-meta"><span class="${n?'al':'sin'}">${escapeHTML(alTxt)}</span>${srs.kind!=='new'?`<span class="srs srs-${srs.kind}">${escapeHTML(srs.label.toLowerCase())}</span>`:''}${isMastered?`<span class="dom">${_en?'mastered':'dominado'}</span>`:isConocido?`<span class="dom con">${_en?'known':'conocido'}</span>`:''}</div>
@@ -29699,6 +29699,16 @@ function _cartaFilaHTML(d, emp, extra, abrir){
   </div>`;
 }
 function openRepasoCat(cat){repasoCat=cat;repasoView='topic';renderRepaso();}
+// Tocar la FOTO de una fila de la Carta abre la ficha, igual que el nombre
+// (dic 2026, propietario). Se delega en el botón del nombre: un solo destino,
+// sin duplicar el onclick. La foto es decorativa (alt=""); con teclado o lector
+// se entra por el nombre, que es un botón.
+document.addEventListener('click', function(e){
+  const f = e.target && e.target.closest && e.target.closest('.cp-fila .cp-foto');
+  if(!f) return;
+  const b = f.parentElement && f.parentElement.querySelector('.cp-nom');
+  if(b) b.click();
+});
 
 function renderRepasoTopic(){
   // Safety: if no category selected, fall back to category grid

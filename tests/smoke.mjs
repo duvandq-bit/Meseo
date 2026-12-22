@@ -19883,9 +19883,9 @@ test('contraste (auditoría dic 2026): barra oscura, oro pequeño y texto sobre 
 
 test('Carta: tocar la foto del plato abre la ficha, igual que el nombre (dic 2026)', () => {
   const f = _fnSrc('_cartaFilaHTML');
-  assert(/<button type="button" class="cp-foto-btn" onclick="\$\{abrir\}" aria-label=[^>]*><span class="cp-foto">/.test(f), 'la foto va dentro de un botón que abre lo mismo que el nombre');
-  assert(/class="cp-nom" onclick="\$\{abrir\}"/.test(f), 'el nombre sigue abriendo la ficha');
-  assert(/\.cp-foto-btn\{[^}]*padding:0;border:0;background:none/.test(read('styles.css')), 'el botón no cambia el aspecto de la foto');
+  assert(/class="cp-nom" onclick="\$\{abrir\}"/.test(f), 'el nombre abre la ficha');
+  assert(/closest\('\.cp-fila \.cp-foto'\)/.test(html) && /querySelector\('\.cp-nom'\)/.test(html) && /b\.click\(\)/.test(html), 'tocar la foto delega en el botón del nombre');
+  assert(/\.cp-fila \.cp-foto\{[^}]*cursor:pointer/.test(read('styles.css')), 'la foto se nota tocable');
 });
 
 console.log('\nHygiene');

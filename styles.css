@@ -11794,10 +11794,9 @@ html[data-venue="demo"] .ri-cta-mesa .ri-cta-icon{border-color:rgba(200,163,90,.
 .cp-lista{display:flex;flex-direction:column;gap:.5rem}
 .cp-fila{position:relative;display:flex;align-items:flex-start;gap:.7rem;padding:.75rem .8rem .55rem;border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(155deg,#faf6ee,#f0e8d8)}
 .cp-foto{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:var(--gold-a)}
-/* La foto abre la ficha (dic 2026): botón sin aspecto propio alrededor. */
-.cp-foto-btn{flex:none;display:block;padding:0;border:0;background:none;border-radius:10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.cp-foto-btn:active .cp-foto{transform:scale(.97)}
-.cp-foto-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* La foto abre la ficha (dic 2026): se nota que se puede tocar. */
+.cp-fila .cp-foto{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.cp-fila .cp-foto:active{transform:scale(.96)}
 .cp-foto img{width:100%;height:100%;object-fit:cover;display:block}
 .cp-cuerpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem;padding-right:2.4rem}
 .cp-nom{align-self:flex-start;padding:0;margin:0;background:none;border:0;cursor:pointer;text-align:left;
