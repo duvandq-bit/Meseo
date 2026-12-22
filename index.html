@@ -29685,7 +29685,7 @@ function _cartaFilaHTML(d, emp, extra, abrir){
   const alTxt=n===0?(val?sinTxt:_sinAlergenosTxt(sinTxt,_en)):`${n} ${_en?(n===1?'allergen':'allergens'):(n===1?'alérgeno':'alérgenos')}`;
   const ph=(typeof dishPhotoSrc==='function')?dishPhotoSrc(d.id):null;
   return `<div class="cp-fila${isMastered?' mastered':''}" id="ritem${d.id}">
-    ${ph?`<button type="button" class="cp-foto" onclick="${abrir}" aria-label="${escapeHTML((_en?'Open ':'Abrir ')+dd.name)}"><img loading="lazy" ${SRC}="${ph}" alt=""></button>`:''}
+    ${ph?`<button type="button" class="cp-foto-btn" onclick="${abrir}" aria-label="${escapeHTML((_en?'Open ':'Abrir ')+dd.name)}"><span class="cp-foto"><img loading="lazy" ${SRC}="${ph}" alt=""></span></button>`:''}
     <div class="cp-cuerpo">
       <button type="button" class="cp-nom" onclick="${abrir}">${escapeHTML(dd.name)}</button>
       <div class="cp-meta"><span class="${n?'al':'sin'}">${escapeHTML(alTxt)}</span>${srs.kind!=='new'?`<span class="srs srs-${srs.kind}">${escapeHTML(srs.label.toLowerCase())}</span>`:''}${isMastered?`<span class="dom">${_en?'mastered':'dominado'}</span>`:isConocido?`<span class="dom con">${_en?'known':'conocido'}</span>`:''}</div>
