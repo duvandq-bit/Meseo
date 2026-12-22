@@ -19881,6 +19881,13 @@ test('contraste (auditoría dic 2026): barra oscura, oro pequeño y texto sobre 
   assert(/role="button" tabindex="0" onclick="startGhostInspection\(\)"/.test(html), 'la auditoría completa se abre también con el teclado');
 });
 
+test('Carta: tocar la foto del plato abre la ficha, igual que el nombre (dic 2026)', () => {
+  const f = _fnSrc('_cartaFilaHTML');
+  assert(/<button type="button" class="cp-foto" onclick="\$\{abrir\}" aria-label=/.test(f), 'la foto es un botón que abre lo mismo que el nombre');
+  assert(/class="cp-nom" onclick="\$\{abrir\}"/.test(f), 'el nombre sigue abriendo la ficha');
+  assert(/\.cp-foto\{[^}]*padding:0;cursor:pointer/.test(read('styles.css')), 'la foto como botón no cambia de aspecto');
+});
+
 console.log('\nHygiene');
 test('no git conflict markers in tracked source', () => {
   for (const f of ['index.html', 'sw.js', 'data/wines.json', 'data/lqa-situations.json', 'data/ghost-scenarios.json']) {

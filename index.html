@@ -54,7 +54,7 @@
 <meta property="og:description" content="Formación de equipos de sala: carta, alérgenos, vinos, exámenes y juegos de repaso.">
 <meta property="og:url" content="https://meseo.es/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meseo","url":"https://meseo.es/"}</script>
-<meta name="app-version" content="7.554">
+<meta name="app-version" content="7.555">
 <meta name="app-build" content="May 2026">
 <meta name="theme-color" content="#1c2a22">
 <!-- ═══ PWA ═══ -->
@@ -3262,7 +3262,7 @@ const CAT_ICONS={'Entrantes':`<svg width="20" height="20" viewBox="0 0 24 24"><p
 const SRC = 'src';
 
 // ═══════ APP VERSION ═══════
-const APP_VERSION='7.554';  // sincronizada con sw.js VERSION (guard de CI)
+const APP_VERSION='7.555';  // sincronizada con sw.js VERSION (guard de CI)
 const APP_BUILD='Jul 2026';
 window.APP_VERSION=APP_VERSION;
 window.APP_BUILD=APP_BUILD;
@@ -29669,7 +29669,8 @@ function searchRepaso(query) {
   `;
 }
 // Una fila de plato de la Carta (lista de una sección y búsqueda). Foto sólo
-// si la hay; nombre en serif que abre la ficha; debajo lo que se repasa y las
+// si la hay; la foto y el nombre en serif abren la ficha (dic 2026: la foto
+// también, a petición del propietario); debajo lo que se repasa y las
 // dos prácticas del plato. El círculo de la derecha marca «dominado».
 function _cartaFilaHTML(d, emp, extra, abrir){
   const _en=LANG==='en';
@@ -29684,7 +29685,7 @@ function _cartaFilaHTML(d, emp, extra, abrir){
   const alTxt=n===0?(val?sinTxt:_sinAlergenosTxt(sinTxt,_en)):`${n} ${_en?(n===1?'allergen':'allergens'):(n===1?'alérgeno':'alérgenos')}`;
   const ph=(typeof dishPhotoSrc==='function')?dishPhotoSrc(d.id):null;
   return `<div class="cp-fila${isMastered?' mastered':''}" id="ritem${d.id}">
-    ${ph?`<span class="cp-foto"><img loading="lazy" ${SRC}="${ph}" alt=""></span>`:''}
+    ${ph?`<button type="button" class="cp-foto" onclick="${abrir}" aria-label="${escapeHTML((_en?'Open ':'Abrir ')+dd.name)}"><img loading="lazy" ${SRC}="${ph}" alt=""></button>`:''}
     <div class="cp-cuerpo">
       <button type="button" class="cp-nom" onclick="${abrir}">${escapeHTML(dd.name)}</button>
       <div class="cp-meta"><span class="${n?'al':'sin'}">${escapeHTML(alTxt)}</span>${srs.kind!=='new'?`<span class="srs srs-${srs.kind}">${escapeHTML(srs.label.toLowerCase())}</span>`:''}${isMastered?`<span class="dom">${_en?'mastered':'dominado'}</span>`:isConocido?`<span class="dom con">${_en?'known':'conocido'}</span>`:''}</div>
