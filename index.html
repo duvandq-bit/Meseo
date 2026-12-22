@@ -54,7 +54,7 @@
 <meta property="og:description" content="Formación de equipos de sala: carta, alérgenos, vinos, exámenes y juegos de repaso.">
 <meta property="og:url" content="https://meseo.es/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meseo","url":"https://meseo.es/"}</script>
-<meta name="app-version" content="7.554">
+<meta name="app-version" content="7.555">
 <meta name="app-build" content="May 2026">
 <meta name="theme-color" content="#1c2a22">
 <!-- ═══ PWA ═══ -->
@@ -3262,7 +3262,7 @@ const CAT_ICONS={'Entrantes':`<svg width="20" height="20" viewBox="0 0 24 24"><p
 const SRC = 'src';
 
 // ═══════ APP VERSION ═══════
-const APP_VERSION='7.554';  // sincronizada con sw.js VERSION (guard de CI)
+const APP_VERSION='7.555';  // sincronizada con sw.js VERSION (guard de CI)
 const APP_BUILD='Jul 2026';
 window.APP_VERSION=APP_VERSION;
 window.APP_BUILD=APP_BUILD;
@@ -29669,7 +29669,8 @@ function searchRepaso(query) {
   `;
 }
 // Una fila de plato de la Carta (lista de una sección y búsqueda). Foto sólo
-// si la hay; nombre en serif que abre la ficha; debajo lo que se repasa y las
+// si la hay; la foto y el nombre en serif abren la ficha (dic 2026: la foto
+// también, a petición del propietario); debajo lo que se repasa y las
 // dos prácticas del plato. El círculo de la derecha marca «dominado».
 function _cartaFilaHTML(d, emp, extra, abrir){
   const _en=LANG==='en';
@@ -29698,6 +29699,16 @@ function _cartaFilaHTML(d, emp, extra, abrir){
   </div>`;
 }
 function openRepasoCat(cat){repasoCat=cat;repasoView='topic';renderRepaso();}
+// Tocar la FOTO de una fila de la Carta abre la ficha, igual que el nombre
+// (dic 2026, propietario). Se delega en el botón del nombre: un solo destino,
+// sin duplicar el onclick. La foto es decorativa (alt=""); con teclado o lector
+// se entra por el nombre, que es un botón.
+document.addEventListener('click', function(e){
+  const f = e.target && e.target.closest && e.target.closest('.cp-fila .cp-foto');
+  if(!f) return;
+  const b = f.parentElement && f.parentElement.querySelector('.cp-nom');
+  if(b) b.click();
+});
 
 function renderRepasoTopic(){
   // Safety: if no category selected, fall back to category grid

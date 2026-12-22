@@ -19881,6 +19881,13 @@ test('contraste (auditoría dic 2026): barra oscura, oro pequeño y texto sobre 
   assert(/role="button" tabindex="0" onclick="startGhostInspection\(\)"/.test(html), 'la auditoría completa se abre también con el teclado');
 });
 
+test('Carta: tocar la foto del plato abre la ficha, igual que el nombre (dic 2026)', () => {
+  const f = _fnSrc('_cartaFilaHTML');
+  assert(/class="cp-nom" onclick="\$\{abrir\}"/.test(f), 'el nombre abre la ficha');
+  assert(/closest\('\.cp-fila \.cp-foto'\)/.test(html) && /querySelector\('\.cp-nom'\)/.test(html) && /b\.click\(\)/.test(html), 'tocar la foto delega en el botón del nombre');
+  assert(/\.cp-fila \.cp-foto\{[^}]*cursor:pointer/.test(read('styles.css')), 'la foto se nota tocable');
+});
+
 console.log('\nHygiene');
 test('no git conflict markers in tracked source', () => {
   for (const f of ['index.html', 'sw.js', 'data/wines.json', 'data/lqa-situations.json', 'data/ghost-scenarios.json']) {
