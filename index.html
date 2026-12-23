@@ -54,7 +54,7 @@
 <meta property="og:description" content="Formación de equipos de sala: carta, alérgenos, vinos, exámenes y juegos de repaso.">
 <meta property="og:url" content="https://meseo.es/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meseo","url":"https://meseo.es/"}</script>
-<meta name="app-version" content="7.555">
+<meta name="app-version" content="7.556">
 <meta name="app-build" content="May 2026">
 <meta name="theme-color" content="#1c2a22">
 <!-- ═══ PWA ═══ -->
@@ -1673,6 +1673,10 @@ async function initVenues(){
   const current = _venuesLogin().find(v => v.id === saved) || enabled[0];
   applyTheme(current);
   _venueTriggerSync(current);
+  // El restaurante guardado se pone aquí, DESPUÉS de pintar el login: sin esto
+  // la pestaña «Crear cuenta» se quedaba como si no hubiera restaurante y en
+  // r2 no salía hasta cambiar a otro y volver (visto en móvil, dic 2026).
+  try{ _syncRegistroVisible(); }catch(e){}
   // El selector se muestra SIEMPRE que haya al menos un venue (jul 2026):
   // con el héroe del login ya en marca Meseo, el restaurante vive aquí —
   // EN EL LOGIN SÓLO SE ENSEÑA LO QUE ESTÁ ABIERTO.
@@ -3262,7 +3266,7 @@ const CAT_ICONS={'Entrantes':`<svg width="20" height="20" viewBox="0 0 24 24"><p
 const SRC = 'src';
 
 // ═══════ APP VERSION ═══════
-const APP_VERSION='7.555';  // sincronizada con sw.js VERSION (guard de CI)
+const APP_VERSION='7.556';  // sincronizada con sw.js VERSION (guard de CI)
 const APP_BUILD='Jul 2026';
 window.APP_VERSION=APP_VERSION;
 window.APP_BUILD=APP_BUILD;
