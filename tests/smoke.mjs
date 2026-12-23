@@ -19888,6 +19888,12 @@ test('Carta: tocar la foto del plato abre la ficha, igual que el nombre (dic 202
   assert(/\.cp-fila \.cp-foto\{[^}]*cursor:pointer/.test(read('styles.css')), 'la foto se nota tocable');
 });
 
+test('login: con Restaurante 2 guardado, «Crear cuenta» sale desde el arranque (dic 2026)', () => {
+  const f = _fnSrc('initVenues');
+  const a = f.indexOf('applyTheme(current)'), s = f.indexOf('_syncRegistroVisible()');
+  assert(a > 0 && s > a, 'tras poner el restaurante guardado se sincroniza la pestaña de registro');
+});
+
 console.log('\nHygiene');
 test('no git conflict markers in tracked source', () => {
   for (const f of ['index.html', 'sw.js', 'data/wines.json', 'data/lqa-situations.json', 'data/ghost-scenarios.json']) {
